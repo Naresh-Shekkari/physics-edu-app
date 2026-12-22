@@ -1,0 +1,1117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>PhysicsMaster — 20+ Years of Excellence</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-outer: #0b1120;
+      --bg-app: #f4f7fb;
+      --surface: #ffffff;
+      --primary: #1e1b4b;
+      --primary-accent: #2563eb;
+      --accent: #f59e0b;
+      --success: #059669;
+      --text-main: #0f172a;
+      --text-muted: #64748b;
+      --border: #e2e8f0;
+      --radius: 18px;
+      --shadow-sm: 0 2px 8px rgba(15, 23, 42, 0.04);
+      --shadow-md: 0 8px 24px rgba(15, 23, 42, 0.08);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      background: radial-gradient(circle at top right, #1e293b, #0b1120 70%);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+      color: var(--text-main);
+    }
+
+    h1, h2, h3, h4 {
+      font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+    }
+
+    .top-banner {
+      color: #e2e8f0;
+      text-align: center;
+      margin-bottom: 14px;
+      max-width: 420px;
+    }
+
+    .top-banner h1 {
+      font-size: 1.08rem;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+
+    .top-banner p {
+      font-size: 0.78rem;
+      color: #94a3b8;
+    }
+
+    /* Phone Frame for Desktop Preview */
+    .phone-frame {
+      width: 100%;
+      max-width: 412px;
+      height: 800px;
+      background: var(--bg-app);
+      border-radius: 38px;
+      border: 8px solid #1e293b;
+      box-shadow: 0 30px 70px rgba(0, 0, 0, 0.6), 0 0 0 1px rgba(255, 255, 255, 0.08);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      position: relative;
+    }
+
+    /* Fullscreen native feel on actual mobile devices */
+    @media (max-width: 500px) {
+      body {
+        padding: 0;
+        background: var(--bg-app);
+      }
+      .top-banner {
+        display: none;
+      }
+      .phone-frame {
+        max-width: 100%;
+        height: 100vh;
+        height: 100dvh;
+        border: none;
+        border-radius: 0;
+        box-shadow: none;
+      }
+    }
+
+    /* Header */
+    .app-header {
+      background: linear-gradient(135deg, #1e1b4b 0%, #1d4ed8 100%);
+      color: white;
+      padding: 18px 18px 16px;
+      border-bottom-left-radius: 24px;
+      border-bottom-right-radius: 24px;
+      box-shadow: 0 10px 25px rgba(30, 27, 75, 0.25);
+      position: relative;
+      z-index: 2;
+    }
+
+    .header-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 14px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+    }
+
+    .brand-icon {
+      width: 42px;
+      height: 42px;
+      background: linear-gradient(135deg, rgba(255,255,255,0.25), rgba(255,255,255,0.08));
+      border: 1px solid rgba(255,255,255,0.25);
+      border-radius: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.35rem;
+      font-weight: 800;
+      backdrop-filter: blur(8px);
+    }
+
+    .brand-text h2 {
+      font-size: 1.08rem;
+      font-weight: 800;
+      letter-spacing: -0.2px;
+    }
+
+    .brand-text span {
+      font-size: 0.72rem;
+      color: #c7d2fe;
+      display: block;
+      font-weight: 500;
+    }
+
+    .exp-badge {
+      background: linear-gradient(135deg, rgba(245, 158, 11, 0.25), rgba(217, 119, 6, 0.25));
+      border: 1px solid rgba(251, 191, 36, 0.55);
+      color: #fef3c7;
+      font-size: 0.68rem;
+      font-weight: 700;
+      padding: 5px 10px;
+      border-radius: 999px;
+      letter-spacing: 0.2px;
+    }
+
+    .search-wrap {
+      position: relative;
+    }
+
+    .search-icon {
+      position: absolute;
+      left: 12px;
+      top: 50%;
+      transform: translateY(-50%);
+      font-size: 0.85rem;
+      opacity: 0.8;
+      pointer-events: none;
+    }
+
+    .search-box {
+      width: 100%;
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      border-radius: 13px;
+      padding: 10px 12px 10px 35px;
+      color: white;
+      font-size: 0.84rem;
+      outline: none;
+      transition: background 0.2s, border-color 0.2s;
+    }
+
+    .search-box:focus {
+      background: rgba(255, 255, 255, 0.22);
+      border-color: rgba(255, 255, 255, 0.45);
+    }
+
+    .search-box::placeholder {
+      color: #cbd5e1;
+    }
+
+    /* Main Content */
+    .app-content {
+      flex: 1;
+      overflow-y: auto;
+      padding: 14px 16px 88px;
+      scrollbar-width: thin;
+    }
+
+    /* Hero Spotlight Card */
+    .spotlight-card {
+      background: linear-gradient(135deg, #ffffff 0%, #eff6ff 100%);
+      border: 1px solid #bfdbfe;
+      border-radius: var(--radius);
+      padding: 14px 15px;
+      margin-bottom: 14px;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .spotlight-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      background: #dbeafe;
+      color: #1d4ed8;
+      font-size: 0.65rem;
+      font-weight: 800;
+      padding: 3px 8px;
+      border-radius: 999px;
+      text-transform: uppercase;
+      margin-bottom: 6px;
+    }
+
+    .pulse-dot {
+      width: 6px;
+      height: 6px;
+      background: #2563eb;
+      border-radius: 50%;
+      animation: pulse 1.6s infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.4; transform: scale(1.4); }
+    }
+
+    .spotlight-info h3 {
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: var(--text-main);
+      margin-bottom: 3px;
+      line-height: 1.25;
+    }
+
+    .spotlight-info p {
+      font-size: 0.73rem;
+      color: var(--text-muted);
+    }
+
+    .spotlight-btn {
+      background: var(--primary-accent);
+      color: white;
+      border: none;
+      border-radius: 12px;
+      padding: 10px 13px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+      box-shadow: 0 4px 12px rgba(37, 99, 235, 0.28);
+    }
+
+    /* Topic Chips */
+    .chips {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 6px;
+      scrollbar-width: none;
+      margin-bottom: 4px;
+    }
+
+    .chips::-webkit-scrollbar {
+      display: none;
+    }
+
+    .chip {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+      padding: 7px 14px;
+      border-radius: 999px;
+      font-size: 0.76rem;
+      font-weight: 600;
+      white-space: nowrap;
+      cursor: pointer;
+      transition: all 0.2s;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.02);
+    }
+
+    .chip.active {
+      background: var(--primary);
+      color: white;
+      border-color: var(--primary);
+      box-shadow: 0 4px 10px rgba(30, 27, 75, 0.2);
+    }
+
+    .section-title {
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--text-main);
+      margin: 10px 0 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .count-pill {
+      font-size: 0.72rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      background: #e2e8f0;
+      padding: 2px 9px;
+      border-radius: 999px;
+    }
+
+    /* Material Cards */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px;
+      margin-bottom: 12px;
+      box-shadow: var(--shadow-sm);
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .card:active {
+      transform: scale(0.99);
+    }
+
+    .card-top {
+      display: flex;
+      gap: 12px;
+      align-items: flex-start;
+      margin-bottom: 11px;
+    }
+
+    .pdf-avatar {
+      width: 44px;
+      height: 44px;
+      border-radius: 13px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.2rem;
+      flex-shrink: 0;
+      font-weight: 700;
+    }
+
+    .av-elec { background: #eff6ff; color: #2563eb; border: 1px solid #dbeafe; }
+    .av-mech { background: #ecfdf5; color: #059669; border: 1px solid #d1fae5; }
+    .av-opt  { background: #fef3c7; color: #d97706; border: 1px solid #fde68a; }
+    .av-mod  { background: #f3e8ff; color: #7c3aed; border: 1px solid #e9d5ff; }
+
+    .card-body {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .tag-row {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin-bottom: 5px;
+      align-items: center;
+    }
+
+    .tag {
+      font-size: 0.64rem;
+      font-weight: 700;
+      padding: 3px 7px;
+      border-radius: 6px;
+      text-transform: uppercase;
+      letter-spacing: 0.3px;
+    }
+
+    .tag-topic { background: #f1f5f9; color: #334155; }
+    .tag-free  { background: #dcfce7; color: #15803d; }
+    .tag-pro   { background: #fef3c7; color: #b45309; }
+
+    .card h3 {
+      font-size: 0.92rem;
+      font-weight: 700;
+      margin-bottom: 3px;
+      line-height: 1.3;
+      color: var(--text-main);
+    }
+
+    .card-meta {
+      font-size: 0.73rem;
+      color: var(--text-muted);
+    }
+
+    .card-actions {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+      border-top: 1px solid #f1f5f9;
+      padding-top: 10px;
+    }
+
+    .btn {
+      border: none;
+      border-radius: 11px;
+      padding: 9px 12px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: all 0.15s;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: white;
+      flex: 1;
+    }
+
+    .btn-primary:hover {
+      background: #272363;
+    }
+
+    .btn-pro {
+      background: linear-gradient(135deg, #f59e0b, #d97706);
+      color: white;
+      flex: 1;
+    }
+
+    .btn-icon {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+      padding: 8px 11px;
+    }
+
+    .btn-icon.saved {
+      background: #eff6ff;
+      border-color: #93c5fd;
+      color: #1d4ed8;
+    }
+
+    /* Teacher Upload Form */
+    .studio-banner {
+      background: linear-gradient(135deg, #0f172a, #1e293b);
+      color: white;
+      border-radius: var(--radius);
+      padding: 14px;
+      margin-bottom: 12px;
+    }
+
+    .studio-banner h3 {
+      font-size: 0.94rem;
+      margin-bottom: 3px;
+    }
+
+    .studio-banner p {
+      font-size: 0.74rem;
+      color: #cbd5e1;
+    }
+
+    .form-group {
+      margin-bottom: 12px;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 0.76rem;
+      font-weight: 600;
+      margin-bottom: 5px;
+      color: var(--text-main);
+    }
+
+    .form-control {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      font-size: 0.83rem;
+      background: #f8fafc;
+      outline: none;
+      transition: border-color 0.2s, background 0.2s;
+    }
+
+    .form-control:focus {
+      border-color: var(--primary-accent);
+      background: white;
+    }
+
+    .upload-box {
+      display: block;
+      border: 2px dashed #93c5fd;
+      background: #eff6ff;
+      border-radius: 14px;
+      padding: 18px 14px;
+      text-align: center;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+
+    .upload-box:hover {
+      background: #dbeafe;
+    }
+
+    .upload-box p {
+      font-size: 0.82rem;
+      color: #1e40af;
+      font-weight: 700;
+      margin-bottom: 3px;
+    }
+
+    .upload-box span {
+      font-size: 0.71rem;
+      color: #64748b;
+    }
+
+    /* Bottom Navigation */
+    .bottom-nav {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(12px);
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: space-around;
+      padding: 8px 6px 12px;
+      z-index: 10;
+    }
+
+    .nav-item {
+      background: none;
+      border: none;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+      font-size: 0.68rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      cursor: pointer;
+      padding: 4px 12px;
+      border-radius: 12px;
+      transition: color 0.15s;
+    }
+
+    .nav-item.active {
+      color: var(--primary-accent);
+    }
+
+    .nav-icon {
+      font-size: 1.18rem;
+    }
+
+    /* PDF Modal */
+    .modal {
+      position: absolute;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.8);
+      display: none;
+      flex-direction: column;
+      z-index: 50;
+    }
+
+    .modal.open {
+      display: flex;
+    }
+
+    .modal-header {
+      background: #0f172a;
+      color: white;
+      padding: 13px 15px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .modal-header h4 {
+      font-size: 0.85rem;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      flex: 1;
+    }
+
+    .close-btn {
+      background: rgba(255, 255, 255, 0.14);
+      color: white;
+      border: none;
+      border-radius: 9px;
+      padding: 6px 11px;
+      font-size: 0.76rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .modal-body {
+      flex: 1;
+      background: #e2e8f0;
+      overflow-y: auto;
+      padding: 14px;
+    }
+
+    .pdf-frame {
+      width: 100%;
+      height: 100%;
+      border: none;
+      border-radius: 10px;
+      background: white;
+    }
+
+    .sample-note-sheet {
+      background: white;
+      border-radius: 14px;
+      padding: 18px;
+      box-shadow: var(--shadow-md);
+      font-size: 0.84rem;
+      line-height: 1.6;
+    }
+
+    .sample-note-sheet h3 {
+      color: var(--primary);
+      margin-bottom: 6px;
+      font-size: 1rem;
+    }
+
+    .formula-box {
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      border-left: 4px solid var(--primary-accent);
+      border-radius: 8px;
+      padding: 11px 12px;
+      margin: 12px 0;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.84rem;
+      color: #0f172a;
+    }
+
+    /* Toast */
+    .toast {
+      position: absolute;
+      bottom: 76px;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      background: #0f172a;
+      color: white;
+      padding: 9px 16px;
+      border-radius: 999px;
+      font-size: 0.76rem;
+      font-weight: 600;
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.25s ease;
+      z-index: 60;
+      white-space: nowrap;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.25);
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    .hidden {
+      display: none !important;
+    }
+  </style>
+</head>
+<body>
+  <div class="top-banner">
+    <h1>PhysicsMaster — Professional Initial Prototype</h1>
+    <p>Mobile-ready preview • Free Daily PDFs + Teacher Studio + Future Pro Roadmap</p>
+  </div>
+
+  <div class="phone-frame">
+    <!-- Header -->
+    <div class="app-header">
+      <div class="header-top">
+        <div class="brand">
+          <div class="brand-icon">Φ</div>
+          <div class="brand-text">
+            <h2>PhysicsMaster</h2>
+            <span>Daily Concept Notes &amp; PDFs</span>
+          </div>
+        </div>
+        <div class="exp-badge">★ 20+ Yrs Faculty</div>
+      </div>
+      <div class="search-wrap">
+        <span class="search-icon">🔍</span>
+        <input id="searchInput" class="search-box" type="text" placeholder="Search chapters, formulas, JEE/NEET..." />
+      </div>
+    </div>
+
+    <!-- Tab 1: Student Study Feed -->
+    <div id="tab-home" class="app-content">
+      <!-- Today's Spotlight -->
+      <div class="spotlight-card">
+        <div class="spotlight-info">
+          <div class="spotlight-badge"><span class="pulse-dot"></span> New Today</div>
+          <h3>Gauss's Law &amp; Electric Flux</h3>
+          <p>14 Pages • Free PDF by Senior Faculty</p>
+        </div>
+        <button class="spotlight-btn" onclick="openMaterial(1)">Read Now</button>
+      </div>
+
+      <!-- Topic Chips -->
+      <div class="chips" id="topicChips">
+        <button class="chip active" data-topic="All">All Units</button>
+        <button class="chip" data-topic="Mechanics">Mechanics</button>
+        <button class="chip" data-topic="Electromagnetism">Electromagnetism</button>
+        <button class="chip" data-topic="Optics">Optics</button>
+        <button class="chip" data-topic="Modern Physics">Modern Physics</button>
+      </div>
+
+      <div class="section-title">
+        <span>Study Library</span>
+        <span id="countLabel" class="count-pill">4 PDFs</span>
+      </div>
+
+      <div id="materialsList"></div>
+    </div>
+
+    <!-- Tab 2: Teacher Upload Studio -->
+    <div id="tab-upload" class="app-content hidden">
+      <div class="studio-banner">
+        <h3>Teacher Upload Studio</h3>
+        <p>Upload daily prepared Physics PDFs directly for students.</p>
+      </div>
+      <div class="card">
+        <form id="uploadForm">
+          <div class="form-group">
+            <label>Material Title *</label>
+            <input id="titleInput" class="form-control" type="text" placeholder="e.g., Rotational Motion - Lecture 04" required />
+          </div>
+          <div class="form-group">
+            <label>Physics Unit</label>
+            <select id="topicInput" class="form-control">
+              <option value="Mechanics">Mechanics</option>
+              <option value="Electromagnetism">Electromagnetism</option>
+              <option value="Optics">Optics</option>
+              <option value="Modern Physics">Modern Physics</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Target Class / Exam</label>
+            <input id="examInput" class="form-control" type="text" value="Class 11 & 12 • JEE / NEET" />
+          </div>
+          <div class="form-group">
+            <label>Access Tier</label>
+            <select id="tierInput" class="form-control">
+              <option value="free">Free (Initial Stage — Open to All)</option>
+              <option value="pro">Premium (Future Paid Version)</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Attach PDF File *</label>
+            <label class="upload-box" for="pdfFileInput">
+              <p id="fileNameLabel">📄 Tap to select a PDF file</p>
+              <span id="fileSizeLabel">Supports any .pdf from your device</span>
+            </label>
+            <input id="pdfFileInput" type="file" accept="application/pdf" style="display:none;" required />
+          </div>
+          <button type="submit" class="btn btn-primary" style="width:100%; padding:12px;">
+            Publish Material Now
+          </button>
+        </form>
+      </div>
+    </div>
+
+    <!-- Tab 3: Saved Bookmarks -->
+    <div id="tab-saved" class="app-content hidden">
+      <div class="section-title">
+        <span>Saved for Revision</span>
+      </div>
+      <div id="savedList"></div>
+    </div>
+
+    <!-- Tab 4: Play Store & Future Pro Roadmap -->
+    <div id="tab-pro" class="app-content hidden">
+      <div class="section-title">
+        <span>Play Store &amp; Growth Roadmap</span>
+      </div>
+      <div class="card">
+        <div class="tag-row"><span class="tag tag-free">Phase 1 • Now</span></div>
+        <h3>Free Daily PDF Library</h3>
+        <p class="card-meta" style="margin-top:4px; line-height:1.45;">
+          Share your brother's 20 years of Physics notes for free to build student trust and daily active readers.
+        </p>
+      </div>
+      <div class="card">
+        <div class="tag-row"><span class="tag tag-topic">Phase 2 • Play Store</span></div>
+        <h3>Android App + Cloud PDF Storage</h3>
+        <p class="card-meta" style="margin-top:4px; line-height:1.45;">
+          Build native Android app (Flutter / React Native) with Firebase/Supabase so uploaded PDFs sync instantly to all students with offline caching.
+        </p>
+      </div>
+      <div class="card">
+        <div class="tag-row"><span class="tag tag-pro">Phase 3 • Premium</span></div>
+        <h3>Paid Batches &amp; Test Series</h3>
+        <p class="card-meta" style="margin-top:4px; line-height:1.45;">
+          Enable Google Play Billing / Razorpay for premium formula handbooks, chapter-wise PYQs, and mock tests.
+        </p>
+      </div>
+    </div>
+
+    <!-- Bottom Navigation -->
+    <nav class="bottom-nav">
+      <button class="nav-item active" data-tab="home">
+        <span class="nav-icon">📚</span>
+        <span>Study</span>
+      </button>
+      <button class="nav-item" data-tab="upload">
+        <span class="nav-icon">➕</span>
+        <span>Teacher</span>
+      </button>
+      <button class="nav-item" data-tab="saved">
+        <span class="nav-icon">🔖</span>
+        <span>Saved</span>
+      </button>
+      <button class="nav-item" data-tab="pro">
+        <span class="nav-icon">🚀</span>
+        <span>Roadmap</span>
+      </button>
+    </nav>
+
+    <!-- Toast -->
+    <div id="toast" class="toast">Saved to bookmarks</div>
+
+    <!-- PDF Viewer Modal -->
+    <div id="pdfModal" class="modal">
+      <div class="modal-header">
+        <h4 id="modalTitle">PDF Viewer</h4>
+        <button id="closeModalBtn" class="close-btn">Close ✕</button>
+      </div>
+      <div id="modalBody" class="modal-body"></div>
+    </div>
+  </div>
+
+  <script>
+    const topicMeta = {
+      "Electromagnetism": { cls: "av-elec", icon: "⚡" },
+      "Mechanics":        { cls: "av-mech", icon: "⚙️" },
+      "Optics":           { cls: "av-opt",  icon: "🔭" },
+      "Modern Physics":   { cls: "av-mod",  icon: "⚛️" }
+    };
+
+    const initialMaterials = [
+      {
+        id: 1,
+        title: "Gauss's Law & Electric Flux — Complete Notes",
+        topic: "Electromagnetism",
+        exam: "Class 12 • JEE / NEET",
+        date: "Today • 14 Pages",
+        tier: "free",
+        saved: true,
+        pdfUrl: null,
+        summary: "Covers electric flux through closed surfaces, Gaussian symmetry (infinite wire, plane sheet, spherical shell), and 12 solved numericals."
+      },
+      {
+        id: 2,
+        title: "Moment of Inertia & Parallel Axis Theorem",
+        topic: "Mechanics",
+        exam: "Class 11 • JEE Main",
+        date: "Yesterday • 11 Pages",
+        tier: "free",
+        saved: false,
+        pdfUrl: null,
+        summary: "Standard moments of inertia for rod, ring, disc, solid sphere, hollow sphere, plus quick problem-solving tricks."
+      },
+      {
+        id: 3,
+        title: "Lens Maker's Formula & Sign Conventions",
+        topic: "Optics",
+        exam: "Class 12 • NEET",
+        date: "2 days ago • 9 Pages",
+        tier: "free",
+        saved: false,
+        pdfUrl: null,
+        summary: "Step-by-step derivation, silvering of lens shortcuts, and equivalent focal length of combined lenses."
+      },
+      {
+        id: 4,
+        title: "20-Year Top 100 JEE Advanced Physics PYQs",
+        topic: "Modern Physics",
+        exam: "JEE Advanced Special",
+        date: "Premium Pack • 45 Pages",
+        tier: "pro",
+        saved: false,
+        pdfUrl: null,
+        summary: "Curated by 20+ years experienced faculty with detailed hand-crafted solutions."
+      }
+    ];
+
+    let materials = [...initialMaterials];
+    let selectedTopic = "All";
+    let searchQuery = "";
+    let toastTimer = null;
+
+    const materialsListEl = document.getElementById("materialsList");
+    const savedListEl = document.getElementById("savedList");
+    const countLabelEl = document.getElementById("countLabel");
+    const pdfModal = document.getElementById("pdfModal");
+    const modalTitle = document.getElementById("modalTitle");
+    const modalBody = document.getElementById("modalBody");
+    const toastEl = document.getElementById("toast");
+
+    function showToast(msg) {
+      toastEl.textContent = msg;
+      toastEl.classList.add("show");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toastEl.classList.remove("show"), 2200);
+    }
+
+    function renderMaterials() {
+      const filtered = materials.filter(item => {
+        const matchesTopic = selectedTopic === "All" || item.topic === selectedTopic;
+        const matchesSearch =
+          item.title.toLowerCase().includes(searchQuery) ||
+          item.topic.toLowerCase().includes(searchQuery) ||
+          item.exam.toLowerCase().includes(searchQuery);
+        return matchesTopic && matchesSearch;
+      });
+
+      countLabelEl.textContent = `${filtered.length} PDF${filtered.length === 1 ? "" : "s"}`;
+
+      if (filtered.length === 0) {
+        materialsListEl.innerHTML = `<div class="card"><p class="card-meta">No matching PDFs found. Try another search or upload a new PDF in the Teacher tab.</p></div>`;
+        return;
+      }
+
+      materialsListEl.innerHTML = filtered.map(createCardHTML).join("");
+    }
+
+    function renderSaved() {
+      const savedItems = materials.filter(m => m.saved);
+      if (savedItems.length === 0) {
+        savedListEl.innerHTML = `<div class="card"><p class="card-meta">No saved PDFs yet. Tap 🔖 on any study material to save it here.</p></div>`;
+        return;
+      }
+      savedListEl.innerHTML = savedItems.map(createCardHTML).join("");
+    }
+
+    function createCardHTML(item) {
+      const isPro = item.tier === "pro";
+      const meta = topicMeta[item.topic] || { cls: "av-elec", icon: "📘" };
+      return `
+        <div class="card">
+          <div class="card-top">
+            <div class="pdf-avatar ${meta.cls}">${meta.icon}</div>
+            <div class="card-body">
+              <div class="tag-row">
+                <span class="tag tag-topic">${item.topic}</span>
+                <span class="tag ${isPro ? "tag-pro" : "tag-free"}">${isPro ? "🔒 Future Pro" : "✓ Free"}</span>
+              </div>
+              <h3>${item.title}</h3>
+              <div class="card-meta">${item.exam} • ${item.date}</div>
+            </div>
+          </div>
+          <div class="card-actions">
+            <button class="btn ${isPro ? "btn-pro" : "btn-primary"}" onclick="openMaterial(${item.id})">
+              ${isPro ? "Preview Pro Lock" : "📖 Read PDF"}
+            </button>
+            <button class="btn btn-icon ${item.saved ? "saved" : ""}" onclick="toggleSave(${item.id})" title="Save">
+              ${item.saved ? "🔖 Saved" : "🔖"}
+            </button>
+          </div>
+        </div>
+      `;
+    }
+
+    window.toggleSave = function(id) {
+      const item = materials.find(m => m.id === id);
+      if (!item) return;
+      item.saved = !item.saved;
+      renderMaterials();
+      renderSaved();
+      showToast(item.saved ? "Saved for revision 🔖" : "Removed from saved");
+    };
+
+    window.openMaterial = function(id) {
+      const item = materials.find(m => m.id === id);
+      if (!item) return;
+
+      modalTitle.textContent = item.title;
+
+      if (item.tier === "pro") {
+        modalBody.innerHTML = `
+          <div class="sample-note-sheet" style="text-align:center; padding:28px 18px;">
+            <div style="font-size:2.5rem; margin-bottom:10px;">🔒</div>
+            <h3>Premium Pack (Future Phase)</h3>
+            <p style="color:#64748b; margin:8px 0 16px;">
+              In the Play Store app, students unlock this pack via subscription or one-time payment.
+            </p>
+            <div class="formula-box" style="text-align:left;">
+              <strong>Included in this PDF:</strong><br/>
+              ${item.summary}
+            </div>
+            <button class="btn btn-pro" style="width:100%; margin-top:12px; padding:12px;" onclick="showToast('Demo: Razorpay / Play Billing connects here!')">
+              Unlock Premium — ₹199 (Demo)
+            </button>
+          </div>
+        `;
+      } else if (item.pdfUrl) {
+        modalBody.innerHTML = `<iframe class="pdf-frame" src="${item.pdfUrl}"></iframe>`;
+      } else {
+        modalBody.innerHTML = `
+          <div class="sample-note-sheet">
+            <div class="tag-row"><span class="tag tag-free">Free Study Note</span><span class="tag tag-topic">${item.topic}</span></div>
+            <h3>${item.title}</h3>
+            <p style="color:#64748b; font-size:0.76rem; margin-bottom:12px;">Prepared by Senior Faculty (20+ Yrs Experience) • ${item.exam}</p>
+            <p>${item.summary}</p>
+            <div class="formula-box">
+              <strong>Key Formula Preview:</strong><br/>
+              Φ = ∮ E · dA = q_enclosed / ε₀
+            </div>
+            <p style="margin-top:10px; color:#475569; font-size:0.8rem;">
+              💡 <strong>Tip:</strong> Go to the <strong>Teacher</strong> tab below and upload any real PDF file from your device to test reading an actual PDF inside this viewer!
+            </p>
+          </div>
+        `;
+      }
+
+      pdfModal.classList.add("open");
+    };
+
+    document.getElementById("closeModalBtn").addEventListener("click", () => {
+      pdfModal.classList.remove("open");
+      modalBody.innerHTML = "";
+    });
+
+    document.getElementById("topicChips").addEventListener("click", (e) => {
+      if (!e.target.classList.contains("chip")) return;
+      document.querySelectorAll(".chip").forEach(c => c.classList.remove("active"));
+      e.target.classList.add("active");
+      selectedTopic = e.target.dataset.topic;
+      renderMaterials();
+    });
+
+    document.getElementById("searchInput").addEventListener("input", (e) => {
+      searchQuery = e.target.value.trim().toLowerCase();
+      renderMaterials();
+    });
+
+    const tabs = ["home", "upload", "saved", "pro"];
+    document.querySelectorAll(".nav-item").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const target = btn.dataset.tab;
+        document.querySelectorAll(".nav-item").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        tabs.forEach(t => {
+          document.getElementById(`tab-${t}`).classList.toggle("hidden", t !== target);
+        });
+        if (target === "saved") renderSaved();
+      });
+    });
+
+    const pdfFileInput = document.getElementById("pdfFileInput");
+    const fileNameLabel = document.getElementById("fileNameLabel");
+    const fileSizeLabel = document.getElementById("fileSizeLabel");
+
+    pdfFileInput.addEventListener("change", () => {
+      if (pdfFileInput.files.length > 0) {
+        const f = pdfFileInput.files[0];
+        fileNameLabel.textContent = "✅ " + f.name;
+        fileSizeLabel.textContent = `${(f.size / 1024).toFixed(1)} KB • Ready to publish`;
+      }
+    });
+
+    document.getElementById("uploadForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const file = pdfFileInput.files[0];
+      if (!file) return;
+
+      const pdfUrl = URL.createObjectURL(file);
+      const newItem = {
+        id: Date.now(),
+        title: document.getElementById("titleInput").value.trim(),
+        topic: document.getElementById("topicInput").value,
+        exam: document.getElementById("examInput").value.trim() || "Physics",
+        date: `Just Now • ${(file.size / 1024).toFixed(0)} KB PDF`,
+        tier: document.getElementById("tierInput").value,
+        saved: false,
+        pdfUrl,
+        summary: "Uploaded via Teacher Studio."
+      };
+
+      materials.unshift(newItem);
+      e.target.reset();
+      fileNameLabel.textContent = "📄 Tap to select a PDF file";
+      fileSizeLabel.textContent = "Supports any .pdf from your device";
+
+      document.querySelector('.nav-item[data-tab="home"]').click();
+      renderMaterials();
+      showToast("Material published to Study feed! 🎉");
+    });
+
+    renderMaterials();
+  </script>
+</body>
+</html>
