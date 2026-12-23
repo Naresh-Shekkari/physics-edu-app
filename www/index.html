@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>PhysicsMaster — 20+ Years of Excellence</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body>
+  <div class="top-banner">
+    <h1 id="bannerTitle">PhysicsMaster — Mobile App</h1>
+    <p>Student Login • Teacher PIN Studio • Cloud PDF Sync • Play Store Ready</p>
+  </div>
+
+  <div class="phone-frame">
+    <!-- Student Login Screen -->
+    <div id="loginScreen" class="login-screen">
+      <div class="login-hero">
+        <div class="login-logo">Φ</div>
+        <h2 id="loginAppName">PhysicsMaster</h2>
+        <p id="loginTagline">20+ Years of Physics Teaching Excellence</p>
+      </div>
+
+      <div class="login-card">
+        <h3>Student Login</h3>
+        <p class="login-sub">Access free daily Physics PDFs &amp; concept notes.</p>
+        <form id="studentLoginForm">
+          <div class="form-group">
+            <label>Full Name *</label>
+            <input id="studentNameInput" class="form-control" type="text" placeholder="Enter your name" required />
+          </div>
+          <div class="form-group">
+            <label>Mobile Number or Email *</label>
+            <input id="studentContactInput" class="form-control" type="text" placeholder="e.g., 9876543210 or email" required />
+          </div>
+          <div class="form-group">
+            <label>Target Exam / Class</label>
+            <select id="studentExamInput" class="form-control">
+              <option value="Class 12 • JEE / NEET">Class 12 • JEE / NEET</option>
+              <option value="Class 11 • JEE / NEET">Class 11 • JEE / NEET</option>
+              <option value="Intermediate (AP / TS)">Intermediate (AP / TS)</option>
+              <option value="JEE Advanced">JEE Advanced</option>
+            </select>
+          </div>
+          <button type="submit" class="btn btn-primary" style="width:100%; padding:12px;">
+            Start Learning Free →
+          </button>
+        </form>
+        <button id="guestLoginBtn" class="guest-link" type="button">
+          Skip &amp; Browse as Guest
+        </button>
+      </div>
+    </div>
+
+    <!-- Header -->
+    <div class="app-header">
+      <div class="header-top">
+        <div class="brand">
+          <div class="brand-icon">Φ</div>
+          <div class="brand-text">
+            <h2 id="headerAppName">PhysicsMaster</h2>
+            <span id="headerFaculty">Senior Faculty • 20+ Yrs Exp</span>
+          </div>
+        </div>
+        <button id="studentHeaderBadge" class="student-pill" title="View Profile">👤 Guest</button>
+      </div>
+      <div class="search-wrap">
+        <span class="search-icon">🔍</span>
+        <input id="searchInput" class="search-box" type="text" placeholder="Search chapters, formulas, JEE/NEET..." />
+      </div>
+    </div>
+
+    <!-- Tab 1: Study Feed -->
+    <div id="tab-home" class="app-content">
+      <div class="spotlight-card" id="spotlightCard">
+        <div class="spotlight-info">
+          <div class="spotlight-badge"><span class="pulse-dot"></span> Latest Material</div>
+          <h3 id="spotlightTitle">Gauss's Law &amp; Electric Flux</h3>
+          <p id="spotlightMeta">Free PDF • Senior Faculty</p>
+        </div>
+        <button id="spotlightBtn" class="spotlight-btn">Read Now</button>
+      </div>
+
+      <div class="chips" id="topicChips">
+        <button class="chip active" data-topic="All">All Units</button>
+        <button class="chip" data-topic="Mechanics">Mechanics</button>
+        <button class="chip" data-topic="Electromagnetism">Electromagnetism</button>
+        <button class="chip" data-topic="Optics">Optics</button>
+        <button class="chip" data-topic="Modern Physics">Modern Physics</button>
+      </div>
+
+      <div class="section-title">
+        <span>Study Library</span>
+        <span id="countLabel" class="count-pill">0 PDFs</span>
+      </div>
+
+      <div id="materialsList"></div>
+    </div>
+
+    <!-- Tab 2: Teacher PIN & Upload Studio -->
+    <div id="tab-upload" class="app-content hidden">
+      <!-- PIN Lock View -->
+      <div id="teacherPinGate" class="card pin-card">
+        <div class="pin-icon">🔐</div>
+        <h3 style="margin-bottom:4px;">Teacher Studio Locked</h3>
+        <p class="card-meta" style="margin-bottom:14px;">
+          Enter Teacher PIN to upload or manage PDFs.<br />
+          <em>(Default Demo PIN: <strong>2026</strong>)</em>
+        </p>
+        <form id="pinForm">
+          <div class="form-group">
+            <input id="pinInput" class="form-control" type="password" inputmode="numeric" placeholder="Enter 4-digit PIN" style="text-align:center; letter-spacing:4px; font-weight:700;" required />
+          </div>
+          <button type="submit" class="btn btn-primary" style="width:100%; padding:11px;">
+            Unlock Teacher Studio
+          </button>
+        </form>
+      </div>
+
+      <!-- Unlocked Studio View -->
+      <div id="teacherStudio" class="hidden">
+        <div class="studio-banner">
+          <div>
+            <h3>Teacher Studio</h3>
+            <p>Upload daily Physics PDFs for all students.</p>
+          </div>
+          <span id="cloudStatusBadge" class="cloud-status">Local Demo</span>
+        </div>
+
+        <div class="card">
+          <form id="uploadForm">
+            <div class="form-group">
+              <label>Material Title *</label>
+              <input id="titleInput" class="form-control" type="text" placeholder="e.g., Rotational Motion - Lecture 04" required />
+            </div>
+            <div class="form-group">
+              <label>Physics Unit</label>
+              <select id="topicInput" class="form-control">
+                <option value="Mechanics">Mechanics</option>
+                <option value="Electromagnetism">Electromagnetism</option>
+                <option value="Optics">Optics</option>
+                <option value="Modern Physics">Modern Physics</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label>Target Class / Exam</label>
+              <input id="examInput" class="form-control" type="text" value="Class 11 & 12 • JEE / NEET" />
+            </div>
+            <div class="form-group">
+              <label>Access Tier</label>
+              <select id="tierInput" class="form-control">
+                <option value="free">Free (Initial Stage — Open to All)</option>
+                <option value="pro">Premium (Future Paid Version)</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label>Attach PDF File *</label>
+              <label class="upload-box" for="pdfFileInput">
+                <p id="fileNameLabel">📄 Tap to select a PDF file</p>
+                <span id="fileSizeLabel">Supports any .pdf from your device</span>
+              </label>
+              <input id="pdfFileInput" type="file" accept="application/pdf" style="display:none;" required />
+            </div>
+            <button id="publishBtn" type="submit" class="btn btn-primary" style="width:100%; padding:12px;">
+              Publish Material Now
+            </button>
+          </form>
+        </div>
+
+        <div class="section-title">
+          <span>Manage Uploaded PDFs</span>
+          <button id="lockStudioBtn" class="btn btn-icon" style="padding:5px 10px; font-size:0.72rem;">🔒 Lock</button>
+        </div>
+        <div id="teacherManageList"></div>
+      </div>
+    </div>
+
+    <!-- Tab 3: Saved Bookmarks -->
+    <div id="tab-saved" class="app-content hidden">
+      <div class="section-title">
+        <span>Saved for Revision</span>
+      </div>
+      <div id="savedList"></div>
+    </div>
+
+    <!-- Tab 4: Profile & Roadmap -->
+    <div id="tab-profile" class="app-content hidden">
+      <div class="section-title">
+        <span>Student Profile &amp; Faculty</span>
+      </div>
+      <div class="card">
+        <div class="tag-row"><span class="tag tag-free">Active Student</span></div>
+        <h3 id="profileName">Guest Student</h3>
+        <p id="profileDetails" class="card-meta" style="margin:4px 0 12px;">Not signed in • Free Access</p>
+        <button id="switchAccountBtn" class="btn btn-primary" style="width:100%;">
+          Switch / Edit Student Login
+        </button>
+      </div>
+
+      <div class="card">
+        <div class="tag-row"><span class="tag tag-topic">About Faculty</span></div>
+        <h3 id="facultyCardName">Senior Physics Faculty</h3>
+        <p id="facultyCardBio" class="card-meta" style="margin-top:4px; line-height:1.5;">
+          20+ years of experience teaching JEE, NEET, and Intermediate Physics. Daily hand-crafted concept notes and problem sheets.
+        </p>
+      </div>
+
+      <div class="card">
+        <div class="tag-row"><span class="tag tag-pro">Play Store &amp; Pro Plan</span></div>
+        <h3>Phase 2 &amp; 3 Roadmap</h3>
+        <p class="card-meta" style="margin-top:4px; line-height:1.5;">
+          • Cloud PDF sync via Supabase Storage<br />
+          • Android APK / AAB via Capacitor for Google Play Store<br />
+          • Future Premium Batches &amp; Mock Tests
+        </p>
+      </div>
+    </div>
+
+    <!-- Bottom Navigation -->
+    <nav class="bottom-nav">
+      <button class="nav-item active" data-tab="home">
+        <span class="nav-icon">📚</span>
+        <span>Study</span>
+      </button>
+      <button class="nav-item" data-tab="upload">
+        <span class="nav-icon">🔐</span>
+        <span>Teacher</span>
+      </button>
+      <button class="nav-item" data-tab="saved">
+        <span class="nav-icon">🔖</span>
+        <span>Saved</span>
+      </button>
+      <button class="nav-item" data-tab="profile">
+        <span class="nav-icon">👤</span>
+        <span>Profile</span>
+      </button>
+    </nav>
+
+    <div id="toast" class="toast">Saved</div>
+
+    <!-- PDF Viewer Modal -->
+    <div id="pdfModal" class="modal">
+      <div class="modal-header">
+        <h4 id="modalTitle">PDF Viewer</h4>
+        <button id="closeModalBtn" class="close-btn">Close ✕</button>
+      </div>
+      <div id="modalBody" class="modal-body"></div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

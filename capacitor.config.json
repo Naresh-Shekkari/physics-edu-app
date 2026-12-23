@@ -1,0 +1,8 @@
+{
+  "appId": "com.physicsmaster.edu",
+  "appName": "PhysicsMaster",
+  "webDir": "www",
+  "server": {
+    "androidScheme": "https"
+  }
+}
